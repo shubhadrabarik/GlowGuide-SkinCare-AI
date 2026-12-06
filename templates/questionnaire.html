@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-card">
+  <h2>Tell us about your skin</h2>
+
+  <form method="post">
+
+    <label>Age
+      <input type="number" name="age" min="10" max="100" required />
+    </label>
+
+    <label>Gender
+      <select name="gender" required>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+    </label>
+
+    <label>Skin Color
+      <select name="skin_color" required>
+        <option>Fair</option>
+        <option>Medium</option>
+        <option>Deep</option>
+      </select>
+    </label>
+
+    <label>Skin Type
+      <select name="skin_type" required>
+        <option>Oily</option>
+        <option>Dry</option>
+        <option>Combination</option>
+        <option>Sensitive</option>
+        <option>Normal</option>
+      </select>
+    </label>
+
+    <label>Skin Issues (describe briefly)
+      <textarea name="skin_issues"
+        placeholder="e.g. acne and dark spots"></textarea>
+    </label>
+
+    <label>Maximum Budget Per Product
+      <select name="budget" required>
+        <option value="250">Under ₹250</option>
+        <option value="500">Under ₹500</option>
+        <option value="750">Under ₹750</option>
+        <option value="1000">Under ₹1000</option>
+        <option value="1500">Under ₹1500</option>
+        <option value="999999">Any Budget</option>
+      </select>
+    </label>
+
+    <button class="btn primary" type="submit">
+      Get Recommendations
+    </button>
+
+  </form>
+</div>
+{% endblock %}

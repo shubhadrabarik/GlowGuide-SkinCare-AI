@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<body class="register-page">
+<div class="card auth-card">
+  <h2>Create account</h2>
+  <form method="post">
+    <label>Full Name<input required name="name" /></label>
+    <label>Email<input required type="email" name="email"/></label>
+    <label>Password<input required type="password" name="password"/></label>
+    <label>Confirm Password<input required type="password" name="confirm_password"/></label>
+    <button class="btn primary" type="submit">Register</button>
+  </form>
+  <p>Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+</div>
+</body>
+{% endblock %}

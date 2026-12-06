@@ -1,0 +1,127 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="recommendation-page">
+
+    <h2>GlowGuide Recommendations</h2>
+
+    <p class="summary">{{ summary }}</p>
+
+    {% if no_match %}
+        <div class="notice">
+            No exact matches found. Showing general skincare products.
+        </div>
+    {% endif %}
+
+    <h3>Recommended Skincare Products</h3>
+
+    <p>Total products displayed: {{ products|length }}</p>
+
+    <div class="products-grid">
+
+        {% for p in products %}
+
+        <div class="product-card">
+
+            {% if p['image_url'] %}
+    <img
+        src="{{ p['image_url'] }}"
+        alt="{{ p['name'] }}"
+        class="product-image"
+    >
+{% else %}
+    <img
+        src="{{ url_for('static', filename='img/skin.png') }}"
+        alt="Skincare product"
+        class="product-image"
+    >
+{% endif %}
+
+            <h3>{{ p['name'] }}</h3>
+
+            <p class="brand">{{ p['brand'] }}</p>
+
+            <p class="price">₹{{ p['price'] }}</p>
+
+            <p class="description">{{ p['description'] }}</p>
+
+            <p class="concerns">
+                Concerns: {{ p['concern'] }}
+            </p>
+
+            <p class="skin-type">
+                Skin Type: {{ p['skin_type'] }}
+            </p>
+
+            {% if p['buy_link'] and p['buy_link'].startswith('http') %}
+
+                <a
+                    class="btn buy-now-btn"
+                    href="{{ p['buy_link'] }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style="position:relative; z-index:100; cursor:pointer;"
+                >
+                    Buy Now
+                </a>
+
+            {% else %}
+
+                <button class="btn" disabled>
+                    Link Not Available
+                </button>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <hr>
+
+    <h3>Dermatologist Recommendations</h3>
+
+    <div class="derm-list">
+
+        {% for d in dermatologists %}
+
+        <div class="derm-card">
+
+            <h4>{{ d['name'] }}</h4>
+
+            <p>
+                {{ d['qualification'] }} - {{ d['location'] }}
+            </p>
+
+            <p>
+                Contact:
+                <a href="mailto:{{ d['contact'] }}">
+                    {{ d['contact'] }}
+                </a>
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="actions">
+
+        <a class="btn" href="{{ url_for('questionnaire') }}">
+            Try Again
+        </a>
+
+        <a class="btn ghost" href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

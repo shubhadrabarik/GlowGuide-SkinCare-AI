@@ -1,0 +1,64 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>GlowGuide | Personalized Skincare</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="{% if request.endpoint == 'home' %}home-page{% elif request.endpoint == 'register' %}register-page{% elif request.endpoint == 'login' %}login-page{% elif request.endpoint == 'questionnaire' %}questionnaire-page{% elif request.endpoint == 'recommend' %}recommendation-page{% endif %}">
+
+    <header class="site-header">
+        <div class="header-inner">
+
+            <a href="{{ url_for('home') }}" class="logo">
+                GlowGuide
+            </a>
+
+            <nav>
+                {% if session.get('user_name') %}
+                    <a href="{{ url_for('questionnaire') }}">Questionnaire</a>
+                    <a href="{{ url_for('logout') }}">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('register') }}">Register</a>
+                    <a href="{{ url_for('login') }}">Login</a>
+                {% endif %}
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="{% if request.endpoint == 'home' %}home-main{% else %}container{% endif %}">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-wrap">
+                    {% for category, msg in messages %}
+                        <div class="flash {{ category }}">
+                            {{ msg }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>⚠️ This is not medical advice. For serious issues, consult a dermatologist.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>

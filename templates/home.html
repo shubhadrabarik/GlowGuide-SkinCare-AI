@@ -1,0 +1,88 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="hero-tagline">YOUR SKIN. YOUR GLOW.</span>
+
+        <h1>
+            Discover skincare that understands your skin.
+        </h1>
+
+        <p>
+            Personalized skincare recommendations made simple.
+            Explore affordable Indian skincare brands suited to
+            your skin type, concerns, and budget.
+        </p>
+
+        <div class="hero-cta">
+
+            <a class="btn primary" href="{{ url_for('register') }}">
+                Get Started
+            </a>
+
+            <a class="btn secondary" href="{{ url_for('login') }}">
+                Login
+            </a>
+
+            <a class="learn-more" href="#how">
+                Learn More ↓
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="how" class="how-it-works">
+
+    <div class="how-container">
+
+        <span class="section-tag">YOUR SKINCARE JOURNEY</span>
+
+        <h2>How GlowGuide Works</h2>
+
+        <p class="how-intro">
+            Your personalized skincare journey in three simple steps.
+        </p>
+
+        <div class="how-cards">
+
+            <div class="how-card">
+                <span class="step-number">01</span>
+                <h3>Create Your Account</h3>
+                <p>
+                    Sign up to begin your personalized skincare journey.
+                </p>
+            </div>
+
+            <div class="how-card">
+                <span class="step-number">02</span>
+                <h3>Tell Us About Your Skin</h3>
+                <p>
+                    Complete a short questionnaire about your skin type,
+                    skin concerns, and preferences.
+                </p>
+            </div>
+
+            <div class="how-card">
+                <span class="step-number">03</span>
+                <h3>Discover Your Matches</h3>
+                <p>
+                    Explore skincare product recommendations and
+                    dermatologist contact information.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
