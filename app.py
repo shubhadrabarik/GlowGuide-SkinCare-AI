@@ -8,7 +8,23 @@ import os
 from werkzeug.security import check_password_hash, generate_password_hash
 
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# Render database location
 DB_PATH = os.path.join(APP_DIR, 'instance', 'skincare.db')
+
+# Database bundled with the project for first deployment
+SOURCE_DB_PATH = os.path.join(
+    APP_DIR, 'database', 'render_skincare.db'
+)
+
+# Create instance folder if it doesn't exist
+os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
+
+# Copy the bundled database only if the working database is missing
+if not os.path.exists(DB_PATH) and os.path.exists(SOURCE_DB_PATH):
+    import shutil
+    shutil.copy2(SOURCE_DB_PATH, DB_PATH)
+    print("Database initialized from bundled skincare database.")
 
 app = Flask(__name__, static_folder='static', template_folder='templates')
 app.secret_key = 'glowguide_development_secret_change_later'
