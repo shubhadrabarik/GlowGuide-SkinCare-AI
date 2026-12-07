@@ -6,3 +6,4 @@ venv/
 .env
 instance/
 .DS_Store
+!database/render_skincare.db
